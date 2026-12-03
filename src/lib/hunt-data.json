@@ -1,6 +1,6 @@
 {
   "source": "https://fortnite.bot/treasure",
-  "checked": "2026-11-10",
+  "checked": "2026-12-03",
   "baseOdds": 137500,
   "huntEnds": "2026-12-05T14:00:00Z",
   "hours": [
@@ -51,6 +51,12 @@
       "end": "2026-11-29T04:00:00Z",
       "multiplier": 1.5,
       "confirmed": false
+    },
+    {
+      "start": "2026-12-05T16:20:00Z",
+      "end": "2026-12-05T18:20:00Z",
+      "multiplier": 10,
+      "confirmed": true
     }
   ]
 }
