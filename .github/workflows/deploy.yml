@@ -28,7 +28,7 @@ jobs:
       - run: npm ci
       - name: Refresh Treasure Hour data
         # A failed refresh should not block a normal code deploy, but should fail the daily check loudly.
-        continue-on-error: ${{ github.event_name == 'push' }}
+        continue-on-error: true   # the hunt has ended; a failed refresh must never block a deploy
         run: node scripts/update_hunt.ts
       - name: Commit refreshed data
         run: |

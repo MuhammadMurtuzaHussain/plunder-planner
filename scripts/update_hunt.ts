@@ -51,7 +51,9 @@ export function parse(js: string): Omit<HuntData, 'source' | 'checked'> {
 
   // The hunt ends when its last week does.
   const weekEnds = [...js.matchAll(new RegExp(String.raw`\{number:\d+,name:"[^"]*"[^{}]*?start:"${ISO}",end:"(${ISO})"`, 'g'))].map(m => m[1]).sort();
-  const huntEnds = weekEnds[weekEnds.length - 1];
+  // The hunt runs at least until its last Treasure Hour, even if the weekly prize list ends earlier or has moved.
+  const lastHour = hours.map(h => h.end).sort().pop();
+  const huntEnds = [weekEnds[weekEnds.length - 1], lastHour].filter((s): s is string => !!s).sort().pop();
 
   // Sanity checks: better to fail than to publish a misread.
   if (!(baseOdds >= 1000 && baseOdds <= 50_000_000)) throw new Error(`implausible odds: 1 in ${baseOdds}`);
@@ -68,11 +70,9 @@ export function parse(js: string): Omit<HuntData, 'source' | 'checked'> {
 async function main() {
   const html = await get(SOURCE);
   const chunks = [...new Set([...html.matchAll(/\/_next\/static\/chunks\/[\w~.-]+\.js/g)].map(m => m[0]))];
-  let js: string | undefined;
-  for (const c of chunks) {
-    const text = await get(new URL(c, SOURCE).href);
-    if (text.includes('key:"pirateShop",oneIn:')) { js = text; break; }
-  }
+  // The numbers are spread over several script files, so read them all as one text.
+  const texts = await Promise.all(chunks.map(c => get(new URL(c, SOURCE).href)));
+  const js = texts.some(t => t.includes('key:"pirateShop",oneIn:')) ? texts.join('\n') : undefined;
   if (!js) throw new Error(`treasure data not found in ${chunks.length} script files; the site layout probably changed`);
   const fresh = parse(js);
 

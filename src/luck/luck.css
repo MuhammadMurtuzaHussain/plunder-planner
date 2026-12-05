@@ -1,0 +1,47 @@
+.luck { padding-bottom: 40px; }
+.luck-top { padding: 22px 0 0; }
+.luck-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 24px; align-items: center; padding-top: 36px; }
+.luck-from { color: var(--accent); }
+.luck h1 { font: 800 clamp(2.4rem, 1.2rem + 5.2vw, 5rem)/0.96 var(--display); letter-spacing: -0.045em; margin-top: 14px; overflow-wrap: anywhere; }
+.luck h1 em { font-style: normal; color: var(--accent); display: block; }
+.luck-message { margin-top: 22px; font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.25rem); line-height: 1.5; color: var(--parch); max-width: 46ch; }
+.luck-claim { margin-top: 30px; }
+.claim-wrap { position: relative; display: inline-block; }
+.btn.claim { height: 60px; padding: 0 28px; font-size: 0.95rem; box-shadow: 0 14px 40px rgb(244 197 49 / 0.28); }
+.btn.claim svg { font-size: 1.3rem; }
+.coin-bit { position: absolute; left: 50%; top: 50%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3b0, var(--accent) 55%, #b9860a); pointer-events: none; }
+.luck-claimed { margin-top: 16px; color: var(--up); font-weight: 600; max-width: 44ch; }
+.luck-claimed b { color: var(--text); }
+.luck-figure { position: relative; text-align: center; }
+.luck-figure img { position: relative; width: min(100%, 460px); height: auto; margin: 0 auto; filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.5)); -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+.luck-glow { position: absolute; inset: 8% 10% 12%; border-radius: 50%; background: radial-gradient(closest-side, rgb(244 197 49 / 0.38), rgb(244 197 49 / 0.08) 60%, transparent); filter: blur(10px); }
+.luck-figure figcaption { position: relative; margin-top: -8px; color: var(--muted); font-size: 0.88rem; }
+.luck-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 16px; margin-top: 44px; align-items: stretch; }
+.luck-timer { padding: 26px; background: radial-gradient(120% 120% at 0% 0%, rgb(244 197 49 / 0.16), var(--card) 62%); }
+.luck-timer .cap { margin-top: 18px; }
+.luck-timer .clock { font-size: clamp(2.6rem, 1.6rem + 4vw, 4.2rem); line-height: 1.05; }
+.luck-tip { margin-top: 16px; color: var(--parch); }
+.luck-over { margin-top: 16px; color: var(--parch); font-size: 1.05rem; }
+.luck-odds { padding-bottom: 20px; }
+.luck-odds .card-head h2 { font: 700 0.95rem/1.2 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; }
+.odds-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 20px; }
+.odds-pair div { background: var(--bg); border-radius: 12px; padding: 14px; }
+.odds-pair dt { color: var(--muted); font-size: 0.78rem; }
+.odds-pair dd { font: 800 1.5rem/1.2 var(--display); letter-spacing: -0.02em; }
+.odds-pair .hot { background: var(--accent-wash); }
+.odds-pair .hot dd { color: var(--accent); }
+.luck-odds .slider { padding: 18px 20px 0; }
+.luck-chance { padding: 14px 20px 0; font-size: 1.05rem; }
+.luck-chance b { color: var(--accent); font: 800 1.3rem/1 var(--display); }
+.luck-odds .footnote { padding: 0 20px; margin-top: 10px; }
+.luck-next { margin-top: 72px; }
+.luck-next h2 { font: 800 clamp(1.7rem, 1.1rem + 2.4vw, 2.8rem)/1.05 var(--display); letter-spacing: -0.03em; }
+.luck-next p { color: var(--muted); margin: 10px 0 20px; max-width: 52ch; }
+.luck-next .btn { text-decoration: none; height: 50px; }
+.luck .footer { padding-left: 0; padding-right: 0; }
+@media (max-width: 820px) {
+  .luck-hero, .luck-grid { grid-template-columns: minmax(0, 1fr); }
+  .luck-figure { order: -1; }
+  .luck-figure img { width: min(72%, 300px); }
+  .luck-hero { padding-top: 16px; }
+}
