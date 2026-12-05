@@ -38,7 +38,7 @@ export async function POST(request: Request) {
 "want": which groups to rank the calendar by. Use only these keys, or an empty list for "everything":
 winter (Christmas and snow items), halloween (spooky items), summer (beach items), valentine, spring (Easter, bunnies),
 marvel, dc, starwars, icon (real celebrities and creators), gaming (video game crossovers), othercollab (anime, film, TV and any other crossover), og (Fortnite originals from Chapter 1).
-"source": "collab" if they only want crossovers, "original" if they only want Fortnite's own designs, else "all".
+"source": "collab" only if they want nothing but crossovers, "original" only if they want nothing but Fortnite's own designs. If they mix a crossover with a season or anything else, use "all".
 "types": item types to count. Use only: outfit, backpack, pickaxe, emote, glider, shoe, wrap, track, other. Give all nine unless they exclude or single out types.
 "note": one short friendly sentence, under 20 words, saying what you set. No em dashes.
 
