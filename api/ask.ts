@@ -43,15 +43,27 @@ marvel, dc, starwars, icon (real celebrities and creators), gaming (video game c
 
 Player: ${JSON.stringify(text)}`;
 
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-    body: JSON.stringify({
-      contents: [{ role: 'user', parts: [{ text: prompt }] }],
-      generationConfig: { responseMimeType: 'application/json', temperature: 0.2, maxOutputTokens: 300 },
-    }),
-  });
-  if (!res.ok) return json({ error: 'The AI helper could not answer just now.' }, 502);
+  let res: Response;
+  try {
+    res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+      signal: AbortSignal.timeout(15_000),
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        // This is a tiny classification job: no "thinking" needed, and it keeps the answer fast.
+        generationConfig: { responseMimeType: 'application/json', temperature: 0.2, maxOutputTokens: 400, thinkingConfig: { thinkingBudget: 0 } },
+      }),
+    });
+  } catch (err) {
+    console.error('gemini request failed', err instanceof Error ? err.name : err);
+    return json({ error: 'The AI helper took too long. Use the buttons instead.' }, 504);
+  }
+  if (!res.ok) {
+    // Log Google's reason for the site owner; visitors only see a plain message.
+    console.error('gemini answered', res.status, (await res.text()).slice(0, 300));
+    return json({ error: 'The AI helper could not answer just now.', upstream: res.status }, 502);
+  }
 
   try {
     const data = await res.json();
