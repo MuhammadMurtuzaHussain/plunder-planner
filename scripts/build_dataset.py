@@ -56,8 +56,32 @@ def api_items():
                 'added': x.get('added', '')[:10],
             }
 
+SNAPSHOT = os.path.join(ROOT, 'data/fngg_items.json')
+
+def load_fngg():
+    """fortnite.gg's item list: ids, prices, sets and collab tags.
+
+    The original file can only be saved from a normal browser session, so a trimmed copy is kept in the
+    repository. When the original is present locally it is used and the trimmed copy is rewritten;
+    otherwise (for example in the daily GitHub job) the trimmed copy is read.
+    """
+    raw = os.path.join(ROOT, 'data/raw/fngg/all.en.js')
+    if os.path.exists(raw):
+        sets, items = load(raw)
+        keep = ('id', 'type', 'name', 'p', 'l', 'added', 'set')
+        slim = []
+        for f in items:
+            if f['type'] not in FNGG_TYPES: continue
+            row = {k: f[k] for k in keep if k in f}
+            if FNGG_COLLAB_TAG in f.get('t', []): row['t'] = [FNGG_COLLAB_TAG]
+            slim.append(row)
+        json.dump({'sets': sets, 'items': slim}, open(SNAPSHOT, 'w'), separators=(',', ':'), ensure_ascii=False)
+        return sets, slim
+    d = json.load(open(SNAPSHOT))
+    return d['sets'], d['items']
+
 def main():
-    sets, fitems = load(os.path.join(ROOT, 'data/raw/fngg/all.en.js'))
+    sets, fitems = load_fngg()
     api = list(api_items())
     by_key = collections.defaultdict(list)
     for a in api:
@@ -115,6 +139,9 @@ def main():
     last_day = max(sum(o['h']) for o in out)
     cat = {'epoch': EPOCH.isoformat(), 'lastDay': last_day, 'built': dt.date.today().isoformat(),
            'imgPrefix': pre, 'fnggCount': len(fitems), 'items': out}
+    # Refuse to publish a broken download: the catalogue never shrinks much from one day to the next.
+    if len(out) < 7000:
+        sys.exit('only %d items matched; not writing the catalogue' % len(out))
     os.makedirs(os.path.join(ROOT, 'public/data'), exist_ok=True)
     path = os.path.join(ROOT, 'public/data/catalog.json')
     json.dump(cat, open(path, 'w'), separators=(',', ':'), ensure_ascii=False)

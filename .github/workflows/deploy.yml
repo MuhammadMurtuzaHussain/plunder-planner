@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 6 * * *'   # daily: pick up new Treasure Hour announcements
+    - cron: '25 0 * * *'   # daily, just after the Item Shop resets at 00:00 UTC
   workflow_dispatch:
 
 permissions:
@@ -26,17 +26,25 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Refresh shop history
+        # Only on the daily run (or a manual one): download the latest history and rebuild the catalogue.
+        if: github.event_name != 'push'
+        continue-on-error: true   # if the download fails, yesterday's data is still deployed
+        run: |
+          mkdir -p data/raw
+          curl -sS --fail --max-time 300 -o data/raw/cosmetics_all.json "https://fortnite-api.com/v2/cosmetics?responseFlags=7"
+          python3 scripts/build_dataset.py
       - name: Refresh Treasure Hour data
         # A failed refresh should not block a normal code deploy, but should fail the daily check loudly.
         continue-on-error: true   # the hunt has ended; a failed refresh must never block a deploy
         run: node scripts/update_hunt.ts
       - name: Commit refreshed data
         run: |
-          if ! git diff --quiet -- src/lib/hunt-data.json; then
+          if ! git diff --quiet -- src/lib/hunt-data.json public/data/catalog.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add src/lib/hunt-data.json
-            git commit -m "Update Treasure Hour data from fortnite.bot"
+            git add src/lib/hunt-data.json public/data/catalog.json
+            git commit -m "Daily data refresh"
             git push
           fi
       - run: npm run build
