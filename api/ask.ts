@@ -8,7 +8,8 @@
  */
 const WANT = ['winter', 'halloween', 'summer', 'valentine', 'spring', 'marvel', 'dc', 'starwars', 'icon', 'gaming', 'othercollab', 'og'];
 const TYPES = ['outfit', 'backpack', 'pickaxe', 'emote', 'glider', 'shoe', 'wrap', 'track', 'other'];
-const MODEL = process.env.GEMINI_MODEL || 'gemini-flash-latest';
+// The lite model answers this small job in about two seconds; the full flash alias was timing out.
+const MODEL = process.env.GEMINI_MODEL || 'gemini-flash-lite-latest';
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
 // A small brake on abuse: at most 8 questions a minute per visitor, per warm function instance.
@@ -51,8 +52,7 @@ Player: ${JSON.stringify(text)}`;
       signal: AbortSignal.timeout(15_000),
       body: JSON.stringify({
         contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        // This is a tiny classification job: no "thinking" needed, and it keeps the answer fast.
-        generationConfig: { responseMimeType: 'application/json', temperature: 0.2, maxOutputTokens: 400, thinkingConfig: { thinkingBudget: 0 } },
+        generationConfig: { responseMimeType: 'application/json', temperature: 0.2, maxOutputTokens: 400 },
       }),
     });
   } catch (err) {
