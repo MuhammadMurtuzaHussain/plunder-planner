@@ -94,6 +94,16 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .console .strip-card { margin-top: 10px; background: var(--card); }
 .console .skeleton { margin: 0 0 10px; }
 
+.ask { padding: 0 14px 14px; }
+.ask label { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.ask label svg { color: var(--accent); }
+.ask-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: 8px; }
+.ask input { height: 44px; min-width: 0; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: 400 0.92rem/1 var(--sans); }
+.ask input::placeholder { color: var(--faint); }
+.ask input:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-wash); }
+.ask .btn { height: 44px; }
+.ask-note { margin-top: 8px; color: var(--up); font-size: 0.88rem; }
+
 /* statements: big two-tone section headings */
 .statement { font: 800 clamp(1.9rem, 1.1rem + 3vw, 3.4rem)/1.04 var(--display); letter-spacing: -0.035em; max-width: 22ch; }
 .statement span { color: var(--faint); }

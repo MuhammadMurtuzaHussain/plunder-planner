@@ -16,6 +16,7 @@ import { Method } from './components/Method.tsx';
 import { Hunt } from './components/Hunt.tsx';
 import { LockerCard } from './components/LockerCard.tsx';
 import { Reveal } from './components/Motion.tsx';
+import { AskBox } from './components/AskBox.tsx';
 
 // Shareable links: ?want=winter a season or collab family, ?source=collab only crossovers, ?item=Krampus an item page.
 const query = new URLSearchParams(typeof location === 'undefined' ? '' : location.search);
@@ -146,6 +147,10 @@ export default function App() {
                 <p className="cap" id="after-label">I am after</p>
                 {wantChips}
               </div>
+              <AskBox onResult={r => {
+                setWant(new Set(r.want)); setPickWant([]); setSource(r.source);
+                setOff(new Set(TYPE_GROUPS.map(g => g.key).filter(k => !r.types.includes(k)))); setSelected(null);
+              }} />
               <Poster cat={engine.cat} score={view.scores[sel]} index={sel} detail={detail} pick26={view.pick26} pick27={view.pick27} in26={sel <= view.split.i26}
                 personal={personal} hunting={false} focusName={focusName} relError={engine.base.relError} onSelect={setSelected} onOpen={setOpen} />
               <YearStrip cat={engine.cat} scores={view.scores} split={view.split} picks={[view.pick26?.index ?? -1, view.pick27?.index ?? -1]}

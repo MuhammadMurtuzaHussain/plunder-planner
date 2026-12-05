@@ -16,7 +16,7 @@ Item Shop access would unlock the most cosmetics you do not already own.
   - *Paste a link:* a long `my-locker?items=` link, or a plain list of fortnite.gg item ids.
   - *No locker:* tick the groups you own most of (Marvel, winter, Chapter 1 originals and so on) and add
     single items with the search.
-- **Nothing leaves your browser.** No account, no server, no tracking, no AI model.
+- **Nothing leaves your browser.** No account, no tracking, and the forecast uses no AI model.
 - **One clear answer.** "Claim it on Dec 15", the reasons, and the item art you are likely to get, for the 2026
   pass (which must be claimed by Dec 15, 2026) and the 2027 one.
 - **A year you can drag across.** The whole calendar as one strip, brighter where a start date is better. The
@@ -122,7 +122,14 @@ npm run dev
 ## Hosting
 
 The site is static. It is deployed to Vercel at https://plunderplanner.muhammadmurtuza.com (`vercel deploy --prod`)
-and also builds to GitHub Pages on every push. There is no server code, no database and no AI model.
+and also builds to GitHub Pages on every push. There is no database.
+
+### Optional AI helper
+
+`api/ask.ts` is a small Vercel Function that turns a sentence ("anime collabs and anything spooky") into the
+planner's filter settings using Google Gemini. It is off until a `GEMINI_API_KEY` environment variable is set
+on the Vercel project; the key stays on the server. Without it, and on GitHub Pages, the box simply does not
+appear and everything else works as before. The forecast itself never uses AI.
 
 ## Refreshing the data
 
