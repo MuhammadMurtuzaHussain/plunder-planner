@@ -23,6 +23,12 @@ const MESSAGES: ((n: string) => string)[] = [
   n => `Still hunting, ${n}? Me too. But luck is better shared, so here is mine for the final hour. If that gold compass shows up for you, I want to hear the scream.`,
   n => `${n}, last chance of the whole event and the boost has never been this big. I am not saying it will drop. I am saying if it drops for anyone, I hope it is you.`,
   n => `One hour left to matter, ${n}. Forget the weeks of empty chests. Fresh drop, fresh luck, and all of mine on top. Go get it.`,
+  n => `${n}, every empty chest so far was just practice. This is the hour the hunt was saving up for. My luck is in your backpack now, so use it well.`,
+  n => `I thought of you when I saw the final hour announced, ${n}. No token yet is not the same as no token ever. One good chest changes everything.`,
+  n => `${n}, you have put in the matches. You have opened the chests. Now the game finally tilts the odds your way for one hour. Take my luck and make it count.`,
+  n => `Final hour, ${n}, and I want a friend of mine holding that compass by the end of it. You are my pick. Loot like you mean it.`,
+  n => `${n}, nobody deserves a lucky chest more than someone who kept showing up. This is me handing you whatever luck I have left for the hunt.`,
+  n => `Whatever happens in this last hour, ${n}, it has been a good hunt with you in the lobby. But let us be honest: it would be a lot better with a token. Go find it.`,
 ];
 const hash = (s: string) => { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0)!; h = Math.imul(h, 16777619); } return h >>> 0; };
 
@@ -37,11 +43,15 @@ const timeFmt = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2
 export function LuckPage() {
   const reduce = useReducedMotion();
   const now = useNow();
-  const name = useMemo(() => {
-    try { return decodeURIComponent(location.hash.slice(1)).replace(/^to=/, '').trim().slice(0, 40) || 'friend'; } catch { return 'friend'; }
+  // Link shape: #Name or #Name~7, where the number picks the message so no two friends share one.
+  const [name, pick] = useMemo(() => {
+    try {
+      const raw = decodeURIComponent(location.hash.slice(1)), m = raw.match(/^(.*)~(\d{1,2})$/);
+      return [(m ? m[1] : raw).trim().slice(0, 40) || 'friend', m ? Number(m[2]) : null] as const;
+    } catch { return ['friend', null] as const; }
   }, []);
   const seed = useMemo(() => hash(name), [name]);
-  const message = MESSAGES[seed % MESSAGES.length](name);
+  const message = MESSAGES[(pick ?? seed) % MESSAGES.length](name);
   const key = `luck-claimed:${name}`;
   const [claimed, setClaimed] = useState(() => { try { return localStorage.getItem(key) === '1'; } catch { return false; } });
   const [burst, setBurst] = useState(0);
@@ -131,7 +141,7 @@ export function LuckPage() {
             <input id="chests" type="range" min={5} max={150} step={5} value={chests} onChange={e => setChests(Number(e.target.value))} />
           </div>
           <p className="luck-chance">Your chance: <b>{(chance * 100).toFixed(chance >= 0.01 ? 1 : 2)}%</b>, about 1 in {fmt(1 / chance)}.</p>
-          <p className="footnote">Still a long shot, and that is the honest number. But it is ten times better than any normal hour, so it is the one worth playing.</p>
+          <p className="footnote">Still a long shot, and that is the honest number. But it is {hour.multiplier} times better than any normal hour, so it is the one worth playing.</p>
         </div>
       </motion.section>
 

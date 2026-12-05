@@ -3,7 +3,7 @@
 **A Pirate Shop Access optimiser for Fortnite.** Paste your fortnite.gg locker and see which 14 days of free
 Item Shop access would unlock the most cosmetics you do not already own.
 
-**Live site: https://muhammadmurtuzahussain.github.io/plunder-planner/**
+**Live site: https://plunderplanner.muhammadmurtuza.com**
 
 ![Plunder Planner: today's shop floating beside the headline, and the live answer below it](docs/overview.png)
 
@@ -36,6 +36,14 @@ Item Shop access would unlock the most cosmetics you do not already own.
   care about.
 - **Lets you chase what you want.** Pick a season, a collab family, or search for specific items, and the
   calendar is re-ranked by the ones you are missing.
+
+### Luck pages
+
+A personal good-luck page to send a friend before a Treasure Hour: `/luck/#Their%20Name`. It shows a message
+from the sender, a live countdown to the hour, the boosted odds, and a "claim luck" button. The friend's name
+lives only in the link, after the `#`, so it is never sent to a server and no list of names exists anywhere.
+Add `~3` to the end (`/luck/#Their%20Name~3`) to choose which of the messages they get. The sender's name,
+picture and messages are in `src/luck/`.
 
 ### A note on locker bots
 
@@ -110,6 +118,11 @@ npm run dev
 | `src/lib/hunt.ts` | Drop odds and Treasure Hour maths, fed by `hunt-data.json` |
 | `scripts/update_hunt.ts` | Daily refresh of `hunt-data.json` from fortnite.bot |
 | `src/components/` | The interface |
+
+## Hosting
+
+The site is static. It is deployed to Vercel at https://plunderplanner.muhammadmurtuza.com (`vercel deploy --prod`)
+and also builds to GitHub Pages on every push. There is no server code, no database and no AI model.
 
 ## Refreshing the data
 
