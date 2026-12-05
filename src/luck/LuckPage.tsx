@@ -29,6 +29,7 @@ const MESSAGES: ((n: string) => string)[] = [
   n => `Final hour, ${n}, and I want a friend of mine holding that compass by the end of it. You are my pick. Loot like you mean it.`,
   n => `${n}, nobody deserves a lucky chest more than someone who kept showing up. This is me handing you whatever luck I have left for the hunt.`,
   n => `Whatever happens in this last hour, ${n}, it has been a good hunt with you in the lobby. But let us be honest: it would be a lot better with a token. Go find it.`,  n => `${n}, I am not letting the hunt end without sending this. You are one chest away from the best two weeks the Item Shop has ever given anyone. All my luck, straight to you.`,
+  n => `${n}, quick one before the final hour. I have a good feeling about your chests today, and I do not say that to everyone. Take my luck, drop in, and prove me right.`,
 ];
 const hash = (s: string) => { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0)!; h = Math.imul(h, 16777619); } return h >>> 0; };
 
